@@ -27,6 +27,12 @@
       --live-text: #146c43;
       --next-bg: #eef3f8;
       --next-text: #2c5270;
+      --warn-bg: #fff4e5;
+      --warn-text: #9a4e00;
+      --warn-border: #f0b464;
+      --danger-bg: rgba(166, 27, 41, 0.12);
+      --danger-text: #a61b29;
+      --rec-bg: #c92a2a;
       --shadow: 0 2px 10px rgba(24, 35, 44, 0.06);
       --radius: 14px;
     }
@@ -47,6 +53,12 @@
         --live-text: #6ee7b7;
         --next-bg: rgba(110, 164, 191, 0.18);
         --next-text: #9fd0e8;
+        --warn-bg: rgba(245, 158, 11, 0.16);
+        --warn-text: #fcd34d;
+        --warn-border: rgba(245, 158, 11, 0.45);
+        --danger-bg: rgba(239, 68, 68, 0.18);
+        --danger-text: #fca5a5;
+        --rec-bg: #e03131;
         --shadow: 0 2px 12px rgba(0, 0, 0, 0.28);
       }
     }
@@ -73,7 +85,7 @@
       z-index: 30;
       background: var(--brand);
       color: #fff;
-      padding: calc(10px + env(safe-area-inset-top, 0px)) 14px 10px;
+      padding: calc(10px + env(safe-area-inset-top, 0px)) 12px 10px;
       box-shadow: 0 2px 10px rgba(0, 0, 0, 0.16);
     }
 
@@ -83,19 +95,19 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
     }
 
     .brand-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 9px;
       min-width: 0;
     }
 
     .brand-icon {
-      width: 40px;
-      height: 40px;
+      width: 38px;
+      height: 38px;
       border-radius: 10px;
       background: var(--brand-dark);
       border: 1px solid rgba(255, 255, 255, 0.16);
@@ -117,7 +129,7 @@
     }
 
     .brand-title {
-      font-size: 1.08rem;
+      font-size: 1.04rem;
       font-weight: 700;
       letter-spacing: 0.01em;
       white-space: nowrap;
@@ -126,7 +138,7 @@
     }
 
     .brand-sub {
-      font-size: 0.76rem;
+      font-size: 0.72rem;
       color: rgba(255, 255, 255, 0.78);
       white-space: nowrap;
       overflow: hidden;
@@ -136,7 +148,7 @@
     .header-actions {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 5px;
       flex-shrink: 0;
     }
 
@@ -145,15 +157,24 @@
       border: 1px solid rgba(255, 255, 255, 0.24);
       background: rgba(255, 255, 255, 0.12);
       color: #fff;
-      font-size: 0.8rem;
+      font-size: 0.77rem;
       font-weight: 600;
-      padding: 7px 11px;
+      padding: 7px 9px;
       border-radius: 10px;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 4px;
       transition: background 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn-head.icon-only {
+      padding: 7px 8px;
+    }
+
+    .btn-head.active-toggle {
+      background: rgba(255, 255, 255, 0.3);
+      border-color: #ffffff;
     }
 
     .btn-head:active {
@@ -173,32 +194,34 @@
       flex-shrink: 0;
     }
 
-    /* Scrollable Week Strip */
+    /* Sticky Week & Mode Strip */
     .week-strip-wrap {
       background: var(--surface);
       border-bottom: 1px solid var(--border);
       position: sticky;
-      top: calc(60px + env(safe-area-inset-top, 0px));
+      top: calc(58px + env(safe-area-inset-top, 0px));
       z-index: 25;
     }
 
     .week-strip-inner {
       max-width: 960px;
       margin: 0 auto;
-      padding: 9px 12px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
       gap: 8px;
     }
 
     .week-scroll {
       display: flex;
       align-items: center;
-      gap: 7px;
+      gap: 6px;
       overflow-x: auto;
       -webkit-overflow-scrolling: touch;
       scrollbar-width: none;
       flex: 1;
+      min-width: 0;
       padding-bottom: 1px;
     }
 
@@ -206,14 +229,24 @@
       display: none;
     }
 
+    .strip-label-notes {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding-left: 2px;
+    }
+
     .week-pill {
       appearance: none;
       border: 1px solid var(--border);
       background: var(--surface-2);
       color: var(--text);
-      font-size: 0.8rem;
+      font-size: 0.78rem;
       font-weight: 600;
-      padding: 7px 12px;
+      padding: 6px 11px;
       border-radius: 999px;
       white-space: nowrap;
       cursor: pointer;
@@ -242,12 +275,15 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 0.78rem;
+      font-size: 0.75rem;
       font-weight: 700;
-      padding: 6px 10px;
+      padding: 6px 8px;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       transition: all 0.15s ease;
     }
 
@@ -256,14 +292,134 @@
       color: #fff;
     }
 
-    /* Main Container */
+    .tab-count {
+      background: var(--brand-soft);
+      color: var(--brand-accent);
+      font-size: 0.66rem;
+      font-weight: 800;
+      padding: 1px 5px;
+      border-radius: 999px;
+      line-height: 1.25;
+    }
+
+    .view-btn.active .tab-count {
+      background: rgba(255, 255, 255, 0.22);
+      color: #fff;
+    }
+
+    /* Main */
     .main {
       max-width: 960px;
       margin: 0 auto;
-      padding: 12px 12px 36px;
+      padding: 12px 12px 46px;
     }
 
-    /* Day selector bar (in Tag mode) */
+    /* Search Panel */
+    .search-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px;
+      margin-bottom: 12px;
+      box-shadow: var(--shadow);
+      display: none;
+    }
+
+    .search-panel.open {
+      display: block;
+    }
+
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 12px;
+      font-size: 0.9rem;
+      font-family: inherit;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--brand-accent);
+    }
+
+    .btn-mini {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 11px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .btn-mini.primary {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .btn-mini.danger {
+      border-color: var(--danger-text);
+      color: var(--danger-text);
+      background: transparent;
+    }
+
+    .search-results {
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      max-height: 310px;
+      overflow-y: auto;
+    }
+
+    .search-hit {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      border-radius: 10px;
+      padding: 9px 11px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      width: 100%;
+    }
+
+    .search-hit-top {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--brand-accent);
+    }
+
+    .search-hit-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .search-hit-sub {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    /* Day selector bar */
     .day-bar {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -310,6 +466,17 @@
       bottom: 4px;
     }
 
+    .day-pill.has-day-note::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--warn-border);
+      position: absolute;
+      top: 5px;
+      right: 5px;
+    }
+
     .day-pill.active {
       background: var(--brand);
       border-color: var(--brand);
@@ -329,18 +496,18 @@
       opacity: 0.45;
     }
 
-    /* Day Cockpit Heading */
     .cockpit-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
+      gap: 8px;
+      margin-bottom: 8px;
       padding: 0 2px;
+      flex-wrap: wrap;
     }
 
     .cockpit-date {
-      font-size: 1.05rem;
+      font-size: 1.04rem;
       font-weight: 700;
     }
 
@@ -349,7 +516,8 @@
       color: var(--text-muted);
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
+      flex-wrap: wrap;
     }
 
     .btn-today {
@@ -362,6 +530,55 @@
       padding: 5px 10px;
       border-radius: 999px;
       cursor: pointer;
+    }
+
+    /* Day Note */
+    .day-note-box {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 12px;
+      margin-bottom: 10px;
+      font-size: 0.83rem;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .day-note-label {
+      font-weight: 800;
+      color: var(--warn-text);
+      margin-right: 5px;
+    }
+
+    .day-note-bar {
+      margin-bottom: 10px;
+    }
+
+    .btn-day-note-toggle {
+      appearance: none;
+      border: 1px dashed var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 0.77rem;
+      font-weight: 600;
+      cursor: pointer;
+      width: 100%;
+      text-align: left;
+    }
+
+    .day-note-editor {
+      display: none;
+      margin-bottom: 10px;
+      gap: 6px;
+    }
+
+    .day-note-editor.open {
+      display: flex;
     }
 
     /* Block Cards */
@@ -386,6 +603,21 @@
       box-shadow: 0 0 0 1px var(--live-text), var(--shadow);
     }
 
+    .block-card.is-important {
+      border-color: var(--warn-border);
+      box-shadow: 0 0 0 1px var(--warn-border), var(--shadow);
+    }
+
+    .block-card.is-cancelled {
+      opacity: 0.62;
+      background: var(--surface-2);
+    }
+
+    .block-card.is-cancelled .block-title,
+    .block-card.is-cancelled .block-time {
+      text-decoration: line-through;
+    }
+
     .block-top {
       display: flex;
       align-items: center;
@@ -408,7 +640,7 @@
     .badge-row {
       display: flex;
       align-items: center;
-      gap: 6px;
+      gap: 5px;
       flex-wrap: wrap;
     }
 
@@ -425,7 +657,7 @@
     .status-pill {
       font-size: 0.7rem;
       font-weight: 700;
-      padding: 3px 8px;
+      padding: 2px 8px;
       border-radius: 999px;
     }
 
@@ -439,11 +671,57 @@
       color: var(--next-text);
     }
 
+    .status-pill.edited {
+      background: var(--brand-soft);
+      color: var(--brand-accent);
+    }
+
+    .status-pill.important {
+      background: var(--warn-bg);
+      color: var(--warn-text);
+      border: 1px solid var(--warn-border);
+    }
+
+    .status-pill.cancelled {
+      background: var(--danger-bg);
+      color: var(--danger-text);
+    }
+
+    .btn-edit-card {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 8px;
+      padding: 4px 8px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .btn-edit-card svg {
+      width: 13px;
+      height: 13px;
+    }
+
     .block-title {
       font-size: 0.96rem;
       font-weight: 600;
       color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .block-note {
+      font-size: 0.8rem;
+      color: var(--warn-text);
+      background: var(--warn-bg);
+      border-radius: 8px;
+      padding: 5px 8px;
       margin: 0 0 8px;
+      font-weight: 600;
     }
 
     .block-footer {
@@ -476,6 +754,56 @@
       font-weight: 700;
       padding: 3px 8px;
       border-radius: 8px;
+    }
+
+    .btn-add-block {
+      margin-top: 10px;
+      width: 100%;
+      appearance: none;
+      border: 1px dashed var(--brand-accent);
+      background: var(--surface);
+      color: var(--brand-accent);
+      border-radius: var(--radius);
+      padding: 11px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    /* Linked Notebook Notes Banner on Day View */
+    .linked-notes-box {
+      margin-top: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 12px;
+    }
+
+    .linked-notes-title {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--brand-accent);
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .linked-note-item {
+      font-size: 0.83rem;
+      color: var(--text);
+      padding: 5px 0;
+      border-top: 1px solid var(--border);
+      white-space: pre-wrap;
+    }
+
+    .linked-note-item.done {
+      text-decoration: line-through;
+      opacity: 0.55;
     }
 
     /* Horizontal Scrollable Week Grid */
@@ -599,6 +927,15 @@
       box-shadow: inset 0 0 0 1.5px var(--live-text);
     }
 
+    .grid-slot.is-important {
+      box-shadow: inset 0 0 0 1.5px var(--warn-border);
+    }
+
+    .grid-slot.is-cancelled {
+      opacity: 0.58;
+      text-decoration: line-through;
+    }
+
     .grid-slot-top {
       display: flex;
       align-items: center;
@@ -647,12 +984,216 @@
       font-size: 0.8rem;
     }
 
-    /* Empty state */
+    /* Voice Notebook View */
+    .nb-composer {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 14px;
+    }
+
+    .nb-composer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nb-title {
+      font-size: 1rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .btn-voice {
+      appearance: none;
+      border: 1px solid var(--brand-accent);
+      background: var(--brand-soft);
+      color: var(--brand-accent);
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .btn-voice svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-voice.recording {
+      background: var(--rec-bg);
+      border-color: var(--rec-bg);
+      color: #fff;
+      animation: pulseRec 1.2s infinite;
+    }
+
+    @keyframes pulseRec {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(224, 49, 49, 0.45); }
+      50% { box-shadow: 0 0 0 7px rgba(224, 49, 49, 0); }
+    }
+
+    .nb-textarea {
+      width: 100%;
+      min-height: 92px;
+      resize: vertical;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.92rem;
+      font-family: inherit;
+      line-height: 1.45;
+      margin-bottom: 9px;
+    }
+
+    .nb-textarea:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+    }
+
+    .nb-link-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .nb-link-row input {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--brand);
+    }
+
+    .nb-composer-actions {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .nb-filter-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+
+    .nb-filter-pill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 5px 11px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .nb-filter-pill.active {
+      background: var(--brand);
+      border-color: var(--brand);
+      color: #fff;
+    }
+
+    .nb-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .nb-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 13px;
+      box-shadow: var(--shadow);
+    }
+
+    .nb-card.is-done {
+      opacity: 0.65;
+      background: var(--surface-2);
+    }
+
+    .nb-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+
+    .nb-check-wrap {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .nb-check-wrap input {
+      width: 18px;
+      height: 18px;
+      accent-color: var(--brand);
+    }
+
+    .nb-date-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--brand-soft);
+      color: var(--brand-accent);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .nb-card-text {
+      font-size: 0.92rem;
+      color: var(--text);
+      margin: 0 0 10px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .nb-card.is-done .nb-card-text {
+      text-decoration: line-through;
+    }
+
+    .nb-card-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+
     .empty-box {
       background: var(--surface);
       border: 1px dashed var(--border);
       border-radius: var(--radius);
-      padding: 28px 16px;
+      padding: 24px 16px;
       text-align: center;
       color: var(--text-muted);
       font-size: 0.9rem;
@@ -667,9 +1208,16 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 10px;
       font-size: 0.75rem;
       color: var(--text-muted);
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
     }
 
     .link-reset {
@@ -684,7 +1232,229 @@
       text-decoration: underline;
     }
 
-    /* Toast */
+    .link-reset.danger {
+      color: var(--danger-text);
+    }
+
+    /* Editor Sheet Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 17, 23, 0.62);
+      z-index: 50;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-sheet {
+      width: 100%;
+      max-width: 640px;
+      max-height: 92vh;
+      overflow-y: auto;
+      background: var(--surface);
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+      padding: 16px 16px calc(22px + env(safe-area-inset-bottom, 0px));
+      box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.02rem;
+      font-weight: 700;
+      margin: 0;
+    }
+
+    .btn-close-modal {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 9px;
+      padding: 5px 10px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Voice box inside Edit Modal */
+    .voice-box {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      margin-bottom: 12px;
+    }
+
+    .voice-box-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .voice-hint {
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-top: 6px;
+      line-height: 1.35;
+    }
+
+    .voice-transcript {
+      margin-top: 7px;
+      font-size: 0.78rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 7px 9px;
+      color: var(--text);
+      display: none;
+    }
+
+    .voice-transcript.visible {
+      display: block;
+    }
+
+    .voice-parsed-info {
+      margin-top: 4px;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--live-text);
+    }
+
+    .preset-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .preset-chip {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 5px 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .form-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .form-field {
+      margin-bottom: 10px;
+    }
+
+    .form-field label {
+      display: block;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--brand-accent);
+    }
+
+    .toggle-flags {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .flag-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      border-radius: 11px;
+      padding: 9px 10px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .flag-btn.on-cancel {
+      background: var(--danger-bg);
+      border-color: var(--danger-text);
+      color: var(--danger-text);
+    }
+
+    .flag-btn.on-important {
+      background: var(--warn-bg);
+      border-color: var(--warn-border);
+      color: var(--warn-text);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-save-edit {
+      appearance: none;
+      border: none;
+      background: var(--brand);
+      color: #fff;
+      border-radius: 11px;
+      padding: 10px 16px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      flex: 1;
+    }
+
+    .btn-delete-edit {
+      appearance: none;
+      border: 1px solid var(--danger-text);
+      background: transparent;
+      color: var(--danger-text);
+      border-radius: 11px;
+      padding: 10px 12px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
     .toast {
       position: fixed;
       left: 50%;
@@ -700,7 +1470,7 @@
       opacity: 0;
       pointer-events: none;
       transition: opacity 0.2s ease, transform 0.2s ease;
-      z-index: 60;
+      z-index: 70;
       max-width: calc(100vw - 32px);
       text-align: center;
     }
@@ -714,16 +1484,21 @@
       background: #9b2226;
     }
 
-    #pdf-input {
+    #pdf-input,
+    #backup-input {
       display: none;
     }
 
-    @media (max-width: 420px) {
-      .btn-head span.hide-xs {
+    @media (max-width: 480px) {
+      .btn-head span.hide-sm {
         display: none;
       }
       .week-strip-inner {
-        padding: 8px 10px;
+        padding: 7px 8px;
+      }
+      .view-btn {
+        padding: 6px 7px;
+        font-size: 0.73rem;
       }
     }
   </style>
@@ -747,30 +1522,132 @@
       </div>
 
       <div class="header-actions">
+        <button type="button" class="btn-head icon-only" id="btn-search" title="Suche öffnen" aria-label="Suche öffnen">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <button type="button" class="btn-head icon-only" id="btn-share-day" title="Tagesplan für WhatsApp kopieren" aria-label="Tagesplan kopieren">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+        </button>
         <button type="button" class="btn-head" id="btn-ics" title="Als Kalenderdatei (.ics) exportieren">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          <span>.ics</span>
+          <span class="hide-sm">.ics</span>
         </button>
         <button type="button" class="btn-head primary" id="btn-pdf">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
-          <span>PDF laden</span>
+          <span class="hide-sm">PDF laden</span>
         </button>
         <input type="file" id="pdf-input" accept="application/pdf,.pdf" />
+        <input type="file" id="backup-input" accept="application/json,.json" />
       </div>
     </div>
   </header>
 
-  <nav class="week-strip-wrap" aria-label="Wochenauswahl">
+  <nav class="week-strip-wrap" aria-label="Wochen- und Ansichtsauswahl">
     <div class="week-strip-inner">
       <div class="week-scroll" id="week-scroll"></div>
       <div class="view-toggle" role="tablist">
         <button type="button" class="view-btn active" id="tab-day" role="tab" aria-selected="true">Tag</button>
         <button type="button" class="view-btn" id="tab-week" role="tab" aria-selected="false">Woche ↔</button>
+        <button type="button" class="view-btn" id="tab-notes" role="tab" aria-selected="false">Notizen<span class="tab-count" id="notes-tab-count" style="display:none">0</span></button>
       </div>
     </div>
   </nav>
 
-  <main class="main" id="app-main"></main>
+  <main class="main" id="app-main">
+    <section class="search-panel" id="search-panel" aria-label="Stundenplan und Notizen durchsuchen">
+      <div class="search-row">
+        <input type="search" class="search-input" id="search-input" placeholder="Dozent, Raum, CE oder Notiz suchen..." />
+        <button type="button" class="btn-mini" id="btn-search-close">Zu</button>
+      </div>
+      <div class="search-results" id="search-results"></div>
+    </section>
+    <div id="view-container"></div>
+  </main>
+
+  <div class="modal-backdrop" id="edit-modal" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h2 class="modal-title" id="edit-modal-title">Stunde bearbeiten</h2>
+        <button type="button" class="btn-close-modal" id="btn-close-modal">Schließen</button>
+      </div>
+
+      <div class="voice-box">
+        <div class="voice-box-row">
+          <button type="button" class="btn-voice" id="btn-voice-block">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>
+            <span id="voice-block-label">Per Sprache einsprechen</span>
+          </button>
+          <span style="font-size:0.72rem;color:var(--text-muted)">Füllt Felder zum Prüfen vor</span>
+        </div>
+        <div class="voice-hint">Beispiele: „Fällt aus“, „Wichtig“, „Raum 14“, „CE 05“, „10 Uhr 15 bis 11 Uhr 45“, „Dozent Schönegge“, „Notiz Skript mitbringen“.</div>
+        <div class="voice-transcript" id="voice-block-transcript">
+          <div id="voice-block-raw"></div>
+          <div class="voice-parsed-info" id="voice-block-summary"></div>
+        </div>
+      </div>
+
+      <div class="preset-row" aria-label="Schnell-Zeitblöcke">
+        <button type="button" class="preset-chip" data-slot="08:30|10:00">08:30–10:00</button>
+        <button type="button" class="preset-chip" data-slot="10:15|11:45">10:15–11:45</button>
+        <button type="button" class="preset-chip" data-slot="12:15|13:45">12:15–13:45</button>
+        <button type="button" class="preset-chip" data-slot="14:00|15:30">14:00–15:30</button>
+      </div>
+
+      <form id="edit-form">
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="f-start">Beginn</label>
+            <input type="time" id="f-start" class="form-control" required />
+          </div>
+          <div class="form-field">
+            <label for="f-end">Ende</label>
+            <input type="time" id="f-end" class="form-control" required />
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-field">
+            <label for="f-ce-code">CE / Modul</label>
+            <input type="text" id="f-ce-code" class="form-control" list="dl-ce" placeholder="z. B. CE 02, DEU, DL" />
+          </div>
+          <div class="form-field">
+            <label for="f-room">Raum</label>
+            <input type="text" id="f-room" class="form-control" list="dl-room" placeholder="z. B. 12" />
+          </div>
+        </div>
+
+        <div class="form-field">
+          <label for="f-teacher">Dozent / Kürzel</label>
+          <input type="text" id="f-teacher" class="form-control" list="dl-teacher" placeholder="z. B. Schönegge" />
+        </div>
+
+        <div class="form-field">
+          <label for="f-title">Thema / Unterrichtsinhalt</label>
+          <input type="text" id="f-title" class="form-control" list="dl-title" placeholder="Kurze Bezeichnung oder leer lassen" />
+        </div>
+
+        <div class="form-field">
+          <label for="f-note">Notiz zur Stunde (optional)</label>
+          <input type="text" id="f-note" class="form-control" placeholder="z. B. Skript mitbringen, Gruppe 1" />
+        </div>
+
+        <div class="toggle-flags">
+          <button type="button" class="flag-btn" id="btn-flag-cancelled">Fällt aus</button>
+          <button type="button" class="flag-btn" id="btn-flag-important">Klausur / Wichtig</button>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn-delete-edit" id="btn-delete-block">Stunde löschen</button>
+          <button type="submit" class="btn-save-edit">Übernehmen</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <datalist id="dl-ce"></datalist>
+  <datalist id="dl-teacher"></datalist>
+  <datalist id="dl-room"></datalist>
+  <datalist id="dl-title"></datalist>
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
@@ -779,6 +1656,7 @@
     "use strict";
 
     const STORAGE_KEY = "schulblock_pfk_plan_v2";
+    const NOTES_STORAGE_KEY = "schulblock_pfk_notes_v1";
     const DEFAULT_PLAN = {"className":"PFK 26-2a","sourceName":"November_Dezember 2026 Stand 231126.pdf","days":[{"date":"2026-11-23","blocks":[{"start":"08:30","end":"10:00","teacher":"Dornfeldt","ce":"CE 05: Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken","room":"12"},{"start":"10:15","end":"11:45","teacher":"Bade","ce":"CE 03 Erste Pflegeerfahrungen reflektieren - verständigungsorientiert kommunizieren","room":"12"},{"start":"12:15","end":"13:45","teacher":"Theune","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"14:00","end":"15:30","teacher":"DL","ce":"","room":""}]},{"date":"2026-11-24","blocks":[{"start":"08:30","end":"10:00","teacher":"Uhde-Koch (UB?)","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"10:15","end":"11:45","teacher":"Uhde-Koch (UB?)","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"12:15","end":"13:45","teacher":"Schönegge","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"14:00","end":"15:30","teacher":"Schönegge","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"}]},{"date":"2026-11-25","blocks":[{"start":"08:30","end":"10:00","teacher":"Uhde-Koch (UB?)","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"10:15","end":"11:45","teacher":"Uhde-Koch (UB?)","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"12:15","end":"13:45","teacher":"Karamac","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"14:00","end":"15:30","teacher":"Karamac","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"}]},{"date":"2026-11-26","blocks":[{"start":"08:30","end":"10:00","teacher":"Frölich","ce":"CE 05: Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken","room":"12"},{"start":"10:15","end":"11:45","teacher":"Frölich","ce":"CE 05: Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken","room":"12"},{"start":"12:15","end":"13:45","teacher":"Thürling","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"14:00","end":"15:30","teacher":"DL","ce":"","room":""}]},{"date":"2026-11-27","blocks":[{"start":"08:30","end":"10:00","teacher":"Stach","ce":"CE 01 Pflegefachmann/-frau werden","room":"12"},{"start":"10:15","end":"11:45","teacher":"Stach","ce":"CE 01 Pflegefachmann/-frau werden","room":"12"},{"start":"12:15","end":"13:45","teacher":"Stach","ce":"CE 01 Pflegefachmann/-frau werden","room":"12"}]},{"date":"2026-11-30","blocks":[{"start":"08:30","end":"10:00","teacher":"Karamac","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"10:15","end":"11:45","teacher":"Frölich","ce":"CE 05: Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken","room":"12"},{"start":"12:15","end":"13:45","teacher":"Bade","ce":"CE 03 Erste Pflegeerfahrungen reflektieren - verständigungsorientiert kommunizieren","room":"12"},{"start":"14:00","end":"15:30","teacher":"Bade","ce":"CE 03 Erste Pflegeerfahrungen reflektieren - verständigungsorientiert kommunizieren","room":"12"}]},{"date":"2026-12-01","blocks":[{"start":"08:30","end":"10:00","teacher":"Hass","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"10:15","end":"11:45","teacher":"Stach","ce":"DEU","room":"12"},{"start":"12:15","end":"13:45","teacher":"Schönegge","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"14:00","end":"15:30","teacher":"Schönegge","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"}]},{"date":"2026-12-02","blocks":[{"start":"08:30","end":"10:00","teacher":"Karamac","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"10:15","end":"11:45","teacher":"Theune","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"12:15","end":"13:45","teacher":"Stach","ce":"CE 01 Pflegefachmann/-frau werden","room":"12"},{"start":"14:00","end":"15:30","teacher":"DL","ce":"","room":"12"}]},{"date":"2026-12-03","blocks":[{"start":"08:30","end":"10:00","teacher":"Thürling","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"10:15","end":"11:45","teacher":"Theune","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"12:15","end":"13:45","teacher":"Stach","ce":"CE 01 Pflegefachmann/-frau werden","room":"12"},{"start":"14:00","end":"15:30","teacher":"Stach","ce":"CE 01 Pflegefachmann/-frau werden","room":"12"}]},{"date":"2026-12-04","blocks":[{"start":"08:30","end":"10:00","teacher":"Karamac","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"10:15","end":"11:45","teacher":"Bade","ce":"CE 03 Erste Pflegeerfahrungen reflektieren - verständigungsorientiert kommunizieren","room":"12"},{"start":"12:15","end":"13:45","teacher":"WF","ce":"CE 01 Pflegefachmann/-frau werden","room":"12"}]},{"date":"2026-12-07","blocks":[{"start":"08:30","end":"10:00","teacher":"Dornfeldt","ce":"CE 05: Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken","room":"12"},{"start":"10:15","end":"11:45","teacher":"Thürling","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"12:15","end":"13:45","teacher":"Thürling","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"14:00","end":"15:30","teacher":"Bade","ce":"CE 03 Erste Pflegeerfahrungen reflektieren - verständigungsorientiert kommunizieren","room":"12"}]},{"date":"2026-12-08","blocks":[{"start":"08:30","end":"10:00","teacher":"Gerber-Thomae Gr. 1","ce":"CE 04 Gesundheit fördern und präventiv handeln","room":"12"},{"start":"10:15","end":"11:45","teacher":"Gerber-Thomae Gr. 1","ce":"CE 04 Gesundheit fördern und präventiv handeln","room":"12"},{"start":"12:15","end":"13:45","teacher":"Gerber-Thomae Gr. 1","ce":"CE 04 Gesundheit fördern und präventiv handeln","room":"12"},{"start":"14:00","end":"15:30","teacher":"Gerber-Thomae Gr. 1","ce":"CE 04 Gesundheit fördern und präventiv handeln","room":"12"}]},{"date":"2026-12-09","blocks":[{"start":"08:30","end":"10:00","teacher":"Gerber-Thomae Gr. 1","ce":"CE 04 Gesundheit fördern und präventiv handeln","room":"12"},{"start":"10:15","end":"11:45","teacher":"Gerber-Thomae Gr. 1","ce":"CE 04 Gesundheit fördern und präventiv handeln","room":"12"},{"start":"12:15","end":"13:45","teacher":"Gerber-Thomae Gr. 1","ce":"CE 04 Gesundheit fördern und präventiv handeln","room":"12"},{"start":"14:00","end":"15:30","teacher":"Gerber-Thomae Gr. 1","ce":"CE 04 Gesundheit fördern und präventiv handeln","room":"12"}]},{"date":"2026-12-10","blocks":[{"start":"08:30","end":"10:00","teacher":"Löffke","ce":"CE 06 In Akutsituationen sicher handeln","room":"12"},{"start":"10:15","end":"11:45","teacher":"Löffke","ce":"CE 06 In Akutsituationen sicher handeln","room":"12"},{"start":"12:15","end":"13:45","teacher":"Löffke","ce":"CE 06 In Akutsituationen sicher handeln","room":"12"},{"start":"14:00","end":"15:30","teacher":"Löffke","ce":"CE 06 In Akutsituationen sicher handeln","room":""}]},{"date":"2026-12-11","blocks":[{"start":"08:30","end":"10:00","teacher":"Dornfeldt","ce":"CE 05: Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken","room":"12"},{"start":"10:15","end":"11:45","teacher":"Dornfeldt","ce":"CE 05: Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken","room":"12"},{"start":"12:15","end":"13:45","teacher":"Motzny","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"}]},{"date":"2026-12-14","blocks":[{"start":"08:30","end":"10:00","teacher":"Dornfeldt","ce":"CE 05: Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken","room":"12"},{"start":"10:15","end":"11:45","teacher":"Dornfeldt","ce":"CE 05: Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken","room":"12"},{"start":"12:15","end":"13:45","teacher":"Bade","ce":"CE 03 Erste Pflegeerfahrungen reflektieren - verständigungsorientiert kommunizieren","room":"12"},{"start":"14:00","end":"15:30","teacher":"Bade","ce":"CE 03 Erste Pflegeerfahrungen reflektieren - verständigungsorientiert kommunizieren","room":"12"}]},{"date":"2026-12-15","blocks":[{"start":"08:30","end":"10:00","teacher":"Dornfeldt","ce":"CE 05: Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken","room":"12"},{"start":"10:15","end":"11:45","teacher":"Thürling","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"12:15","end":"13:45","teacher":"Karamac","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"14:00","end":"15:30","teacher":"Schönegge","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"}]},{"date":"2026-12-16","blocks":[{"start":"08:30","end":"10:00","teacher":"Weber","ce":"CE 04 Gesundheit fördern und präventiv handeln","room":"12"},{"start":"10:15","end":"11:45","teacher":"Weber","ce":"CE 04 Gesundheit fördern und präventiv handeln","room":"12"},{"start":"12:15","end":"13:45","teacher":"Stach","ce":"CE 01","room":"12"},{"start":"14:00","end":"15:30","teacher":"Karamac","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"}]},{"date":"2026-12-17","blocks":[{"start":"08:30","end":"10:00","teacher":"Dornfeldt","ce":"CE 05: Menschen in kurativen Prozessen pflegerisch unterstützen und Patientensicherheit stärken","room":"12"},{"start":"10:15","end":"11:45","teacher":"Weber","ce":"CE 04 Gesundheit fördern und präventiv handeln","room":"12"},{"start":"12:15","end":"13:45","teacher":"Raming","ce":"CE 03 Erste Pflegeerfahrungen reflektieren - verständigungsorientiert kommunizieren","room":"12"},{"start":"14:00","end":"15:30","teacher":"Raming","ce":"CE 03 Erste Pflegeerfahrungen reflektieren - verständigungsorientiert kommunizieren","room":""}]},{"date":"2026-12-18","blocks":[{"start":"08:30","end":"10:00","teacher":"Stach","ce":"CE 01","room":"12"},{"start":"10:15","end":"11:45","teacher":"Motzny","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"},{"start":"12:15","end":"13:45","teacher":"Thürling","ce":"CE 02 Zu pflegende Menschen in der Bewegung und Selbstversorgung unterstützen","room":"12"}]}]};
 
     const DOW_SHORT = ["So", "Mo", "Di", "Mi", "Do", "Fr", "Sa"];
@@ -801,14 +1679,37 @@
       "DEFAULT": "#476c82"
     };
 
+    const SpeechRecCtor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+    let activeRecognition = null;
+    let activeVoiceTarget = null; // "block" | "notebook" | null
+
     let state = {
       plan: null,
+      notes: [],
       weeks: [],
       selectedWeekKey: null,
       selectedDate: null,
-      viewMode: "day",
-      isCustom: false
+      viewMode: "day", // "day" | "week" | "notes"
+      isCustom: false,
+      searchOpen: false,
+      searchQuery: "",
+      dayNoteEditorOpen: false,
+      notesFilter: "all", // "all" | "open" | "done"
+      editingNoteId: null,
+      nbDraftText: "",
+      nbLinkDay: false,
+      editing: {
+        isOpen: false,
+        date: null,
+        blockIndex: -1,
+        cancelled: false,
+        important: false
+      }
     };
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
 
     function readStorage() {
       try {
@@ -829,6 +1730,22 @@
     function clearStorage() {
       try {
         window.localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+    }
+
+    function readNotesStorage() {
+      try {
+        const raw = window.localStorage.getItem(NOTES_STORAGE_KEY);
+        if (!raw) return [];
+        const parsed = JSON.parse(raw);
+        if (Array.isArray(parsed)) return parsed;
+      } catch (e) {}
+      return [];
+    }
+
+    function writeNotesStorage(notesArr) {
+      try {
+        window.localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notesArr));
       } catch (e) {}
     }
 
@@ -853,6 +1770,16 @@
       const d = parseISO(iso);
       const p = iso.split("-");
       return DOW_FULL[d.getDay()] + ", " + p[2] + "." + p[1] + "." + p[0];
+    }
+
+    function fmtTimestamp(ts) {
+      const d = new Date(ts);
+      const dd = String(d.getDate()).padStart(2, "0");
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const yy = d.getFullYear();
+      const hh = String(d.getHours()).padStart(2, "0");
+      const mi = String(d.getMinutes()).padStart(2, "0");
+      return dd + "." + mm + "." + yy + " · " + hh + ":" + mi;
     }
 
     function getISOWeekInfo(iso) {
@@ -881,8 +1808,9 @@
     }
 
     function toMinutes(hhmm) {
+      if (!hhmm || !hhmm.includes(":")) return 0;
       const p = hhmm.split(":").map(Number);
-      return p[0] * 60 + p[1];
+      return (p[0] || 0) * 60 + (p[1] || 0);
     }
 
     function getTodayISO() {
@@ -894,8 +1822,9 @@
       const teacher = (block.teacher || "").trim();
       const m = ce.match(/^(CE\s*\d{1,2})/i);
       if (m) {
-        const code = m[1].toUpperCase().replace(/\s+/, " ");
-        const cleanDesc = ce.replace(/^CE\s*\d{1,2}\s*:?\s*/i, "").trim();
+        const num = parseInt(m[1].replace(/\D/g, ""), 10);
+        const code = "CE " + String(num).padStart(2, "0");
+        const cleanDesc = ce.replace(/^CE\s*\d{1,2}\s*:?\s*[-–]?\s*/i, "").trim();
         return {
           code: code,
           title: cleanDesc || code,
@@ -903,10 +1832,15 @@
         };
       }
       if (/^DEU\b/i.test(ce)) {
-        return { code: "DEU", title: ce === "DEU" ? "Deutsch / Kommunikation" : ce, color: MODULE_COLORS.DEU };
+        const rest = ce.replace(/^DEU\s*[:–-]?\s*/i, "").trim();
+        return { code: "DEU", title: rest || "Deutsch / Kommunikation", color: MODULE_COLORS.DEU };
       }
       if (!ce && /^DL$/i.test(teacher)) {
         return { code: "DL", title: "Digitales Lernen / Selbststudium", color: MODULE_COLORS.DL };
+      }
+      if (/^DL\b/i.test(ce)) {
+        const rest = ce.replace(/^DL\s*[:–-]?\s*/i, "").trim();
+        return { code: "DL", title: rest || "Digitales Lernen / Selbststudium", color: MODULE_COLORS.DL };
       }
       if (ce) {
         return { code: ce.slice(0, 6).toUpperCase(), title: ce, color: MODULE_COLORS.DEFAULT };
@@ -963,6 +1897,7 @@
     }
 
     function getBlockStatus(isoDate, block, allBlocks) {
+      if (block.cancelled) return null;
       const today = getTodayISO();
       if (isoDate !== today) return null;
       const now = new Date();
@@ -972,6 +1907,7 @@
       if (nowMin >= s && nowMin < e) return "live";
 
       const upcoming = allBlocks
+        .filter(b => !b.cancelled)
         .map(b => ({ b, s: toMinutes(b.start) }))
         .filter(x => x.s > nowMin)
         .sort((a, b) => a.s - b.s);
@@ -997,6 +1933,388 @@
       }, 3400);
     }
 
+    function copyTextToClipboard(text, successMsg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMsg);
+        }).catch(() => fallbackCopy(text, successMsg));
+      } else {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (e) {
+        showToast("Kopieren nicht möglich.", true);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function getKnownTeachers() {
+      const set = new Set();
+      (state.plan && state.plan.days ? state.plan.days : []).forEach(d => {
+        (d.blocks || []).forEach(b => {
+          if (b.teacher && b.teacher.trim() && !/^(DL|WF)$/i.test(b.teacher.trim())) {
+            set.add(b.teacher.trim());
+          }
+        });
+      });
+      return Array.from(set);
+    }
+
+    function getKnownCeTitles() {
+      const map = {};
+      (state.plan && state.plan.days ? state.plan.days : []).forEach(d => {
+        (d.blocks || []).forEach(b => {
+          const mod = getModuleMeta(b);
+          if (mod.code && mod.title && mod.title !== mod.code && !map[mod.code]) {
+            map[mod.code] = mod.title;
+          }
+        });
+      });
+      return map;
+    }
+
+    function populateSuggestions() {
+      const ceSet = new Set(["CE 01", "CE 02", "CE 03", "CE 04", "CE 05", "CE 06", "DEU", "DL"]);
+      const teacherSet = new Set();
+      const roomSet = new Set(["12"]);
+      const titleSet = new Set();
+
+      (state.plan.days || []).forEach(d => {
+        (d.blocks || []).forEach(b => {
+          const mod = getModuleMeta(b);
+          if (mod.code && mod.code !== "INFO") ceSet.add(mod.code);
+          if (b.teacher && b.teacher.trim()) teacherSet.add(b.teacher.trim());
+          if (b.room && b.room.trim()) roomSet.add(b.room.trim());
+          if (mod.title && mod.title !== mod.code) titleSet.add(mod.title.trim());
+        });
+      });
+
+      const fill = (id, set) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = Array.from(set).sort().map(v => '<option value="' + escapeHTML(v) + '"></option>').join("");
+      };
+      fill("dl-ce", ceSet);
+      fill("dl-teacher", teacherSet);
+      fill("dl-room", roomSet);
+      fill("dl-title", titleSet);
+    }
+
+    /* Voice Recognition Helpers */
+    function stopVoiceRecognition() {
+      if (activeRecognition) {
+        const rec = activeRecognition;
+        activeRecognition = null;
+        try { rec.stop(); } catch (e) {}
+      }
+      activeVoiceTarget = null;
+      updateVoiceButtonsUI();
+    }
+
+    function updateVoiceButtonsUI() {
+      const blockBtn = document.getElementById("btn-voice-block");
+      const blockLbl = document.getElementById("voice-block-label");
+      if (blockBtn && blockLbl) {
+        const isRecBlock = activeVoiceTarget === "block";
+        blockBtn.classList.toggle("recording", isRecBlock);
+        blockLbl.textContent = isRecBlock ? "Aufnahme stoppen …" : "Per Sprache einsprechen";
+      }
+      const nbBtn = document.getElementById("btn-voice-notebook");
+      const nbLbl = document.getElementById("voice-notebook-label");
+      if (nbBtn && nbLbl) {
+        const isRecNb = activeVoiceTarget === "notebook";
+        nbBtn.classList.toggle("recording", isRecNb);
+        nbLbl.textContent = isRecNb ? "Diktat stoppen …" : "Per Sprache diktieren";
+      }
+    }
+
+    function parseSpokenTime(hStr, mStr) {
+      const h = parseInt(hStr, 10);
+      const m = mStr ? parseInt(mStr, 10) : 0;
+      if (isNaN(h) || isNaN(m) || h < 0 || h > 23 || m < 0 || m > 59) return null;
+      return String(h).padStart(2, "0") + ":" + String(m).padStart(2, "0");
+    }
+
+    function applySpokenTextToBlockForm(spokenText) {
+      const raw = (spokenText || "").trim();
+      if (!raw) return;
+
+      const changes = [];
+      const lower = raw.toLowerCase();
+
+      // Detect replacement phrasing like "Theune weg, dafür Schönegge" or "Bade statt Theune"
+      let prioritySegment = raw;
+      const dafuerMatch = raw.match(/\b(?:dafür|dafuer|stattdessen|vertretung(?:\s+durch)?|neu\s*:?|jetzt)\s+(.+)$/i);
+      const stattMatch = raw.match(/^(.+?)\s+\bstatt\b/i);
+      if (dafuerMatch && dafuerMatch[1].trim()) {
+        prioritySegment = dafuerMatch[1].trim();
+      } else if (stattMatch && stattMatch[1].trim()) {
+        prioritySegment = stattMatch[1].trim();
+      }
+      const isReplacement = !!(dafuerMatch || stattMatch);
+
+      // 1. Cancelled flag (do not cancel if it is a replacement unless explicitly saying "fällt aus")
+      if (/\b(findet\s+statt|doch\s+nicht\s+aus|nicht\s+aus)\b/i.test(lower)) {
+        state.editing.cancelled = false;
+        updateFlagButtons();
+        changes.push("Findet statt");
+      } else if (/\b(fällt\s+aus|faellt\s+aus|entfällt|entfaellt|ausfall)\b/i.test(lower) || (!isReplacement && /\b(stunde\s+weg|fällt\s+weg)\b/i.test(lower))) {
+        state.editing.cancelled = true;
+        updateFlagButtons();
+        changes.push("Fällt aus");
+      }
+
+      // 2. Important / Exam flag
+      if (/\b(nicht\s+wichtig|keine\s+klausur)\b/i.test(lower)) {
+        state.editing.important = false;
+        updateFlagButtons();
+        changes.push("Normal");
+      } else if (/\b(wichtig|klausur|prüfung|pruefung|klassenarbeit|test)\b/i.test(lower)) {
+        state.editing.important = true;
+        updateFlagButtons();
+        changes.push("Wichtig");
+      }
+
+      // 3. Time range
+      const timeRangeRe = /(?:von\s+)?(\d{1,2})\s*(?:uhr\s*(\d{1,2})?|[:.](\d{2}))?\s*(?:bis|-|–)\s*(\d{1,2})\s*(?:uhr\s*(\d{1,2})?|[:.](\d{2}))?/i;
+      const tm = raw.match(timeRangeRe);
+      if (tm && (tm[2] || tm[3] || tm[5] || tm[6] || /uhr/i.test(tm[0]))) {
+        const sTime = parseSpokenTime(tm[1], tm[2] || tm[3] || "00");
+        const eTime = parseSpokenTime(tm[4], tm[5] || tm[6] || "00");
+        if (sTime && eTime && toMinutes(eTime) > toMinutes(sTime)) {
+          document.getElementById("f-start").value = sTime;
+          document.getElementById("f-end").value = eTime;
+          changes.push(sTime + "–" + eTime);
+        }
+      }
+
+      // 4. Room (prefer replacement segment first, then full text)
+      const roomRe = /\b(?:raum|zimmer)\s+([a-z0-9äöüß./-]{1,10})\b/i;
+      const roomMatch = prioritySegment.match(roomRe) || raw.match(roomRe);
+      if (roomMatch) {
+        const rm = roomMatch[1].replace(/[.,;!?]+$/, "");
+        document.getElementById("f-room").value = rm;
+        changes.push("Raum " + rm);
+      }
+
+      // 5. CE / Module (prefer replacement segment first, then full text)
+      const ceMatch = prioritySegment.match(/\bce\s*0?(\d{1,2})\b/i) || raw.match(/\bce\s*0?(\d{1,2})\b/i);
+      if (ceMatch) {
+        const code = "CE " + String(parseInt(ceMatch[1], 10)).padStart(2, "0");
+        document.getElementById("f-ce-code").value = code;
+        const knownTitles = getKnownCeTitles();
+        if (knownTitles[code]) {
+          document.getElementById("f-title").value = knownTitles[code];
+        }
+        changes.push(code);
+      } else if (/\b(deutsch|deu)\b/i.test(prioritySegment) || /\b(deutsch|deu)\b/i.test(lower)) {
+        document.getElementById("f-ce-code").value = "DEU";
+        changes.push("DEU");
+      } else if (/\b(digitales\s+lernen|selbststudium|\bdl\b)\b/i.test(prioritySegment) || /\b(digitales\s+lernen|selbststudium|\bdl\b)\b/i.test(lower)) {
+        document.getElementById("f-ce-code").value = "DL";
+        changes.push("DL");
+      }
+
+      // 6. Teacher (prefer replacement segment first, then full text)
+      function findTeacherInText(seg) {
+        const segLower = seg.toLowerCase();
+        const knownTeachers = getKnownTeachers();
+        for (const kt of knownTeachers) {
+          const baseName = kt.replace(/\s*\(.*?\)/g, "").replace(/\s+Gr\.\s*\d+/i, "").trim();
+          if (baseName.length >= 3 && segLower.includes(baseName.toLowerCase())) {
+            return kt;
+          }
+        }
+        const tCue = seg.match(/\b(?:dozent(?:in)?|lehrer(?:in)?|bei|frau|herr)\s+([A-ZÄÖÜa-zäöüß-]{3,28})\b/i);
+        if (tCue && !/^(raum|zimmer|notiz|hinweis|fällt|wichtig|klausur|weg|aus|dafür|dafuer|und|oder)$/i.test(tCue[1])) {
+          const w = tCue[1].replace(/[.,;!?]+$/, "");
+          return w.charAt(0).toUpperCase() + w.slice(1);
+        }
+        return "";
+      }
+
+      const matchedTeacher = findTeacherInText(prioritySegment) || (isReplacement ? "" : findTeacherInText(raw));
+      if (matchedTeacher) {
+        document.getElementById("f-teacher").value = matchedTeacher;
+        changes.push("Dozent " + matchedTeacher);
+      }
+
+      // 7. Explicit note OR fallback to note if nothing structured was matched
+      const noteMatch = raw.match(/\b(?:notiz|hinweis|merke|kommentar)\s*:?\s*(.+)$/i);
+      if (noteMatch && noteMatch[1].trim()) {
+        document.getElementById("f-note").value = noteMatch[1].trim();
+        changes.push("Notiz");
+      } else if (changes.length === 0) {
+        const curNote = document.getElementById("f-note").value.trim();
+        document.getElementById("f-note").value = curNote ? (curNote + " · " + raw) : raw;
+        changes.push("Als Notiz eingetragen");
+      }
+
+      const box = document.getElementById("voice-block-transcript");
+      const rawEl = document.getElementById("voice-block-raw");
+      const sumEl = document.getElementById("voice-block-summary");
+      if (box && rawEl && sumEl) {
+        box.classList.add("visible");
+        rawEl.textContent = "Verstanden: „" + raw + "“";
+        sumEl.textContent = "Vorausgefüllt: " + changes.join(" · ") + " (bitte kurz prüfen & Übernehmen)";
+      }
+    }
+
+    function startVoiceForBlock() {
+      if (activeVoiceTarget === "block") {
+        stopVoiceRecognition();
+        return;
+      }
+      if (!SpeechRecCtor) {
+        showToast("Browser-Mikrofon nicht verfügbar – nutze das Mikrofon auf deiner Tastatur.", true);
+        return;
+      }
+      stopVoiceRecognition();
+
+      const rec = new SpeechRecCtor();
+      rec.lang = "de-DE";
+      rec.interimResults = true;
+      rec.continuous = false;
+      activeRecognition = rec;
+      activeVoiceTarget = "block";
+      updateVoiceButtonsUI();
+
+      let latestTranscript = "";
+      let applied = false;
+      const box = document.getElementById("voice-block-transcript");
+      const rawEl = document.getElementById("voice-block-raw");
+      const sumEl = document.getElementById("voice-block-summary");
+      if (box && rawEl && sumEl) {
+        box.classList.add("visible");
+        rawEl.textContent = "Ich höre zu …";
+        sumEl.textContent = "";
+      }
+
+      rec.onresult = (ev) => {
+        let finalStr = "";
+        let interimStr = "";
+        for (let i = 0; i < ev.results.length; i++) {
+          const piece = (ev.results[i][0] && ev.results[i][0].transcript) ? ev.results[i][0].transcript.trim() : "";
+          if (!piece) continue;
+          if (ev.results[i].isFinal) {
+            finalStr += (finalStr ? " " : "") + piece;
+          } else {
+            interimStr += (interimStr ? " " : "") + piece;
+          }
+        }
+        latestTranscript = (finalStr + (interimStr ? " " + interimStr : "")).trim();
+        if (rawEl && latestTranscript) {
+          rawEl.textContent = "Erkannt: „" + latestTranscript + "“";
+        }
+      };
+
+      rec.onerror = (ev) => {
+        if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+          showToast("Mikrofon-Zugriff wurde blockiert (in Chrome erlauben).", true);
+        } else if (ev.error !== "no-speech" && ev.error !== "aborted") {
+          showToast("Spracherkennung unterbrochen – bitte erneut tippen.", true);
+        }
+      };
+
+      rec.onend = () => {
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeVoiceTarget = null;
+          updateVoiceButtonsUI();
+        }
+        if (!applied && state.editing.isOpen && latestTranscript) {
+          applied = true;
+          applySpokenTextToBlockForm(latestTranscript);
+        } else if (!applied && state.editing.isOpen && rawEl && rawEl.textContent === "Ich höre zu …") {
+          rawEl.textContent = "Nichts erkannt – einfach noch einmal tippen.";
+        }
+      };
+
+      try {
+        rec.start();
+      } catch (e) {
+        stopVoiceRecognition();
+        showToast("Mikrofon konnte nicht gestartet werden.", true);
+      }
+    }
+
+    function startVoiceForNotebook() {
+      if (activeVoiceTarget === "notebook") {
+        stopVoiceRecognition();
+        return;
+      }
+      if (!SpeechRecCtor) {
+        showToast("Browser-Mikrofon nicht verfügbar – nutze das Mikrofon auf deiner Tastatur.", true);
+        return;
+      }
+      stopVoiceRecognition();
+
+      const ta = document.getElementById("nb-textarea");
+      const baseText = ta ? ta.value.trim() : state.nbDraftText.trim();
+
+      const rec = new SpeechRecCtor();
+      rec.lang = "de-DE";
+      rec.interimResults = true;
+      rec.continuous = true;
+      activeRecognition = rec;
+      activeVoiceTarget = "notebook";
+      updateVoiceButtonsUI();
+
+      rec.onresult = (ev) => {
+        let finalStr = "";
+        let interimStr = "";
+        for (let i = 0; i < ev.results.length; i++) {
+          const piece = (ev.results[i][0] && ev.results[i][0].transcript) ? ev.results[i][0].transcript.trim() : "";
+          if (!piece) continue;
+          if (ev.results[i].isFinal) {
+            finalStr += (finalStr ? " " : "") + piece;
+          } else {
+            interimStr += (interimStr ? " " : "") + piece;
+          }
+        }
+        const spoken = (finalStr + (interimStr ? " " + interimStr : "")).trim();
+        const combined = baseText ? (baseText + (spoken ? "\n" + spoken : "")) : spoken;
+        state.nbDraftText = combined;
+        const field = document.getElementById("nb-textarea");
+        if (field) field.value = combined;
+      };
+
+      rec.onerror = (ev) => {
+        if (ev.error === "not-allowed" || ev.error === "service-not-allowed") {
+          showToast("Mikrofon-Zugriff wurde blockiert (in Chrome erlauben).", true);
+        } else if (ev.error !== "no-speech" && ev.error !== "aborted") {
+          showToast("Diktat beendet.", true);
+        }
+      };
+
+      rec.onend = () => {
+        if (activeRecognition === rec) {
+          activeRecognition = null;
+          activeVoiceTarget = null;
+          updateVoiceButtonsUI();
+        }
+      };
+
+      try {
+        rec.start();
+        showToast("Diktat läuft – einfach sprechen …");
+      } catch (e) {
+        stopVoiceRecognition();
+        showToast("Mikrofon konnte nicht gestartet werden.", true);
+      }
+    }
+
     function updateHeader() {
       const subEl = document.getElementById("header-sub");
       const iconSub = document.getElementById("icon-sub-svg");
@@ -1019,33 +2337,51 @@
         const shortCls = cls.replace(/^PFK\s*/i, "").trim() || "26-2a";
         iconSub.textContent = shortCls;
       }
+      document.getElementById("btn-search").classList.toggle("active-toggle", state.searchOpen);
+
+      const openNotesCount = state.notes.filter(n => !n.done).length;
+      const cntEl = document.getElementById("notes-tab-count");
+      if (cntEl) {
+        cntEl.textContent = String(openNotesCount);
+        cntEl.style.display = openNotesCount > 0 ? "inline-block" : "none";
+      }
     }
 
     function renderWeekStrip() {
       const wrap = document.getElementById("week-scroll");
       wrap.innerHTML = "";
-      for (const w of state.weeks) {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = "week-pill" + (w.key === state.selectedWeekKey ? " active" : "");
-        btn.textContent = w.label;
-        btn.addEventListener("click", () => {
-          state.selectedWeekKey = w.key;
-          const dates = Object.keys(w.daysMap).sort();
-          if (!w.daysMap[state.selectedDate] && dates.length) {
-            const today = getTodayISO();
-            state.selectedDate = w.daysMap[today] ? today : dates[0];
-          }
-          render();
-          scrollActiveWeekIntoView();
-        });
-        wrap.appendChild(btn);
+      if (state.viewMode === "notes") {
+        const lbl = document.createElement("span");
+        lbl.className = "strip-label-notes";
+        lbl.textContent = "Sprachnotizbuch";
+        wrap.appendChild(lbl);
+      } else {
+        for (const w of state.weeks) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "week-pill" + (w.key === state.selectedWeekKey ? " active" : "");
+          btn.textContent = w.label;
+          btn.addEventListener("click", () => {
+            state.selectedWeekKey = w.key;
+            const dates = Object.keys(w.daysMap).sort();
+            if (!w.daysMap[state.selectedDate] && dates.length) {
+              const today = getTodayISO();
+              state.selectedDate = w.daysMap[today] ? today : dates[0];
+            }
+            state.dayNoteEditorOpen = false;
+            render();
+            scrollActiveWeekIntoView();
+          });
+          wrap.appendChild(btn);
+        }
       }
 
       document.getElementById("tab-day").classList.toggle("active", state.viewMode === "day");
       document.getElementById("tab-day").setAttribute("aria-selected", String(state.viewMode === "day"));
       document.getElementById("tab-week").classList.toggle("active", state.viewMode === "week");
       document.getElementById("tab-week").setAttribute("aria-selected", String(state.viewMode === "week"));
+      document.getElementById("tab-notes").classList.toggle("active", state.viewMode === "notes");
+      document.getElementById("tab-notes").setAttribute("aria-selected", String(state.viewMode === "notes"));
     }
 
     function scrollActiveWeekIntoView() {
@@ -1055,6 +2391,103 @@
           active.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
         } catch (e) {}
       }
+    }
+
+    function ensureDayEntry(isoDate) {
+      let d = state.plan.days.find(x => x.date === isoDate);
+      if (!d) {
+        d = { date: isoDate, blocks: [], note: "" };
+        state.plan.days.push(d);
+        state.plan.days.sort((a, b) => a.date.localeCompare(b.date));
+      }
+      if (!Array.isArray(d.blocks)) d.blocks = [];
+      return d;
+    }
+
+    function sortDayBlocks(day) {
+      if (!day || !Array.isArray(day.blocks)) return;
+      day.blocks.sort((a, b) => toMinutes(a.start) - toMinutes(b.start));
+    }
+
+    function renderSearchResults() {
+      const panel = document.getElementById("search-panel");
+      panel.classList.toggle("open", state.searchOpen);
+      const box = document.getElementById("search-results");
+      if (!state.searchOpen) return;
+
+      const q = (state.searchQuery || "").trim().toLowerCase();
+      if (!q) {
+        box.innerHTML = '<div class="search-hit-sub">Suchbegriff eingeben (Dozent, Raum, CE-Modul, Tages- oder Sprachnotiz).</div>';
+        return;
+      }
+
+      const hits = [];
+      const sortedDays = [...state.plan.days].sort((a, b) => a.date.localeCompare(b.date));
+      for (const day of sortedDays) {
+        for (let idx = 0; idx < (day.blocks || []).length; idx++) {
+          const b = day.blocks[idx];
+          const mod = getModuleMeta(b);
+          const hay = [
+            day.date, fmtShortDate(day.date), b.start, b.end,
+            b.teacher, b.room, b.ce, mod.code, mod.title, b.note, day.note
+          ].filter(Boolean).join(" ").toLowerCase();
+
+          if (hay.includes(q)) {
+            hits.push({ type: "block", date: day.date, block: b, mod: mod });
+          }
+        }
+      }
+
+      for (const note of state.notes) {
+        const hay = [note.text, note.linkedDate ? fmtShortDate(note.linkedDate) : ""].join(" ").toLowerCase();
+        if (hay.includes(q)) {
+          hits.push({ type: "note", note: note });
+        }
+      }
+
+      if (!hits.length) {
+        box.innerHTML = '<div class="search-hit-sub">Keine passenden Einträge gefunden.</div>';
+        return;
+      }
+
+      box.innerHTML = hits.slice(0, 40).map(h => {
+        if (h.type === "note") {
+          const linkTxt = h.note.linkedDate ? (" · " + fmtShortDate(h.note.linkedDate) + h.note.linkedDate.slice(0, 4)) : "";
+          return '<button type="button" class="search-hit" data-search-note="' + escapeHTML(h.note.id) + '">'
+            + '<div class="search-hit-top"><span>Notizbuch' + escapeHTML(linkTxt) + '</span><span>' + (h.note.done ? 'Erledigt' : 'Offen') + '</span></div>'
+            + '<div class="search-hit-title">' + escapeHTML(h.note.text.slice(0, 90)) + (h.note.text.length > 90 ? '…' : '') + '</div>'
+            + '<div class="search-hit-sub">' + escapeHTML(fmtTimestamp(h.note.createdAt)) + '</div>'
+            + '</button>';
+        }
+        const dObj = parseISO(h.date);
+        const infoLine = [h.block.teacher, h.block.room ? "Raum " + h.block.room : "", h.block.cancelled ? "Fällt aus" : ""].filter(Boolean).join(" · ");
+        return '<button type="button" class="search-hit" data-search-date="' + h.date + '">'
+          + '<div class="search-hit-top"><span>' + DOW_SHORT[dObj.getDay()] + ', ' + fmtShortDate(h.date) + h.date.slice(0, 4) + ' · ' + escapeHTML(h.block.start) + '–' + escapeHTML(h.block.end) + '</span><span>' + escapeHTML(h.mod.code) + '</span></div>'
+          + '<div class="search-hit-title">' + escapeHTML(h.mod.title) + '</div>'
+          + (infoLine ? '<div class="search-hit-sub">' + escapeHTML(infoLine) + '</div>' : '')
+          + '</button>';
+      }).join("");
+
+      box.querySelectorAll("[data-search-date]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const dt = btn.getAttribute("data-search-date");
+          state.selectedDate = dt;
+          state.selectedWeekKey = getISOWeekInfo(dt).key;
+          state.viewMode = "day";
+          state.searchOpen = false;
+          render();
+          scrollActiveWeekIntoView();
+        });
+      });
+
+      box.querySelectorAll("[data-search-note]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.viewMode = "notes";
+          state.notesFilter = "all";
+          state.searchOpen = false;
+          render();
+        });
+      });
     }
 
     function renderDayView(week) {
@@ -1067,13 +2500,15 @@
 
       const dayPillsHtml = weekDates.map(dt => {
         const dObj = parseISO(dt);
-        const hasData = !!week.daysMap[dt];
+        const hasData = !!week.daysMap[dt] && (week.daysMap[dt].blocks || []).length > 0;
+        const hasNote = !!(week.daysMap[dt] && week.daysMap[dt].note && week.daysMap[dt].note.trim());
         const isActive = dt === state.selectedDate;
         const isToday = dt === today;
         return '<button type="button" class="day-pill'
           + (isActive ? ' active' : '')
           + (isToday ? ' today' : '')
-          + (!hasData ? ' empty' : '')
+          + (hasNote ? ' has-day-note' : '')
+          + (!hasData && !hasNote ? ' empty' : '')
           + '" data-date="' + dt + '">'
           + '<span class="dow">' + DOW_SHORT[dObj.getDay()] + '</span>'
           + '<span class="dom">' + dObj.getDate() + '.</span>'
@@ -1081,27 +2516,76 @@
       }).join("");
 
       const activeDay = week.daysMap[state.selectedDate];
+      const blocks = activeDay && Array.isArray(activeDay.blocks) ? activeDay.blocks : [];
+      const activeBlocks = blocks.filter(b => !b.cancelled);
       const showTodayBtn = state.plan.days.some(d => d.date === today) && state.selectedDate !== today;
 
-      let cardsHtml = "";
-      if (!activeDay || !activeDay.blocks || activeDay.blocks.length === 0) {
-        cardsHtml = '<div class="empty-box">Für diesen Tag sind keine Unterrichtsblöcke eingetragen.</div>';
+      let endInfo = "";
+      if (activeBlocks.length > 0) {
+        const lastEnd = activeBlocks.map(b => b.end).sort((a, b) => toMinutes(b) - toMinutes(a))[0];
+        endInfo = " · bis " + lastEnd;
+      }
+
+      const dayNoteText = activeDay && activeDay.note ? activeDay.note.trim() : "";
+      let dayNoteHtml = "";
+      if (dayNoteText) {
+        dayNoteHtml = '<div class="day-note-box">'
+          + '<div><span class="day-note-label">Tagesnotiz:</span>' + escapeHTML(dayNoteText) + '</div>'
+          + '<button type="button" class="btn-mini" id="btn-edit-day-note">Ändern</button>'
+          + '</div>';
       } else {
-        cardsHtml = '<div class="block-list">' + activeDay.blocks.map(b => {
+        dayNoteHtml = '<div class="day-note-bar">'
+          + '<button type="button" class="btn-day-note-toggle" id="btn-toggle-day-note">+ Tagesnotiz hinzufügen (z. B. Fahrgemeinschaft, Kittel)</button>'
+          + '</div>';
+      }
+
+      const dayNoteEditorHtml = '<div class="day-note-editor' + (state.dayNoteEditorOpen ? ' open' : '') + '" id="day-note-editor">'
+        + '<input type="text" class="search-input" id="day-note-input" value="' + escapeHTML(dayNoteText) + '" placeholder="Notiz für diesen Tag..." />'
+        + '<button type="button" class="btn-mini primary" id="btn-save-day-note">Speichern</button>'
+        + '</div>';
+
+      let cardsHtml = "";
+      if (blocks.length === 0) {
+        cardsHtml = '<div class="empty-box">Für diesen Tag sind noch keine Stunden eingetragen.</div>';
+      } else {
+        cardsHtml = '<div class="block-list">' + blocks.map((b, idx) => {
           const mod = getModuleMeta(b);
-          const status = getBlockStatus(activeDay.date, b, activeDay.blocks);
-          const statusHtml = status === "live"
-            ? '<span class="status-pill live">Läuft gerade</span>'
-            : (status === "next" ? '<span class="status-pill next">Als Nächstes</span>' : '');
+          const status = getBlockStatus(activeDay.date, b, blocks);
+          const badges = [];
+          if (b.cancelled) badges.push('<span class="status-pill cancelled">Fällt aus</span>');
+          if (b.important) badges.push('<span class="status-pill important">Wichtig</span>');
+          if (b.edited) badges.push('<span class="status-pill edited">Geändert</span>');
+          if (status === "live") badges.push('<span class="status-pill live">Läuft gerade</span>');
+          if (status === "next") badges.push('<span class="status-pill next">Als Nächstes</span>');
+          badges.push('<span class="ce-badge">' + escapeHTML(mod.code) + '</span>');
+
           const roomHtml = b.room
             ? '<span class="room-pill">Raum ' + escapeHTML(b.room) + '</span>'
             : '';
-          return '<article class="block-card' + (status === "live" ? ' is-live' : '') + '" style="--mod-color:' + mod.color + '">'
+          const noteHtml = b.note && b.note.trim()
+            ? '<p class="block-note">Hinweis: ' + escapeHTML(b.note.trim()) + '</p>'
+            : '';
+
+          const cardClasses = [
+            "block-card",
+            status === "live" ? "is-live" : "",
+            b.important ? "is-important" : "",
+            b.cancelled ? "is-cancelled" : ""
+          ].filter(Boolean).join(" ");
+
+          return '<article class="' + cardClasses + '" style="--mod-color:' + mod.color + '">'
             + '<div class="block-top">'
             +   '<span class="block-time">' + escapeHTML(b.start) + ' – ' + escapeHTML(b.end) + '</span>'
-            +   '<div class="badge-row">' + statusHtml + '<span class="ce-badge">' + escapeHTML(mod.code) + '</span></div>'
+            +   '<div class="badge-row">'
+            +     badges.join("")
+            +     '<button type="button" class="btn-edit-card" data-edit-idx="' + idx + '" title="Stunde bearbeiten">'
+            +       '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>'
+            +       '<span>Bearbeiten</span>'
+            +     '</button>'
+            +   '</div>'
             + '</div>'
             + '<h3 class="block-title">' + escapeHTML(mod.title) + '</h3>'
+            + noteHtml
             + '<div class="block-footer">'
             +   '<span class="meta-chip">'
             +     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>'
@@ -1113,18 +2597,32 @@
         }).join("") + '</div>';
       }
 
-      const blockCount = activeDay && activeDay.blocks ? activeDay.blocks.length : 0;
+      const addBtnHtml = '<button type="button" class="btn-add-block" id="btn-add-block">+ Stunde hinzufügen</button>';
+
+      const linkedNotes = state.notes.filter(n => n.linkedDate === state.selectedDate);
+      let linkedHtml = "";
+      if (linkedNotes.length > 0) {
+        linkedHtml = '<section class="linked-notes-box">'
+          + '<div class="linked-notes-title"><span>Verknüpfte Notizen (' + linkedNotes.length + ')</span><button type="button" class="link-reset" id="btn-open-linked-notes">Zum Notizbuch</button></div>'
+          + linkedNotes.map(n => '<div class="linked-note-item' + (n.done ? ' done' : '') + '">' + escapeHTML(n.text) + '</div>').join("")
+          + '</section>';
+      }
+
       const headHtml = '<div class="cockpit-head">'
         + '<div><div class="cockpit-date">' + escapeHTML(fmtFullDate(state.selectedDate)) + '</div></div>'
         + '<div class="cockpit-meta">'
-        +   '<span>' + blockCount + (blockCount === 1 ? ' Block' : ' Blöcke') + '</span>'
+        +   '<span>' + blocks.length + (blocks.length === 1 ? ' Block' : ' Blöcke') + endInfo + '</span>'
         +   (showTodayBtn ? '<button type="button" class="btn-today" id="btn-jump-today">Heute</button>' : '')
         + '</div>'
         + '</div>';
 
       return '<div class="day-bar" style="grid-template-columns:repeat(' + weekDates.length + ', minmax(0,1fr))">' + dayPillsHtml + '</div>'
         + headHtml
-        + cardsHtml;
+        + dayNoteHtml
+        + dayNoteEditorHtml
+        + cardsHtml
+        + addBtnHtml
+        + linkedHtml;
     }
 
     function renderWeekView(week) {
@@ -1167,13 +2665,19 @@
           }
           const mod = getModuleMeta(block);
           const status = getBlockStatus(dt, block, day.blocks);
+          const slotClasses = [
+            "grid-slot",
+            status === "live" ? "is-live" : "",
+            block.important ? "is-important" : "",
+            block.cancelled ? "is-cancelled" : ""
+          ].filter(Boolean).join(" ");
           return '<td class="grid-cell' + (isToday ? ' is-today-col' : '') + '">'
-            + '<div class="grid-slot' + (status === "live" ? ' is-live' : '') + '" style="--mod-color:' + mod.color + '" data-jump-date="' + dt + '">'
+            + '<div class="' + slotClasses + '" style="--mod-color:' + mod.color + '" data-jump-date="' + dt + '">'
             +   '<div class="grid-slot-top">'
-            +     '<span class="grid-ce">' + escapeHTML(mod.code) + '</span>'
+            +     '<span class="grid-ce">' + escapeHTML(mod.code) + (block.important ? ' !' : '') + '</span>'
             +     (block.room ? '<span class="grid-room">R ' + escapeHTML(block.room) + '</span>' : '')
             +   '</div>'
-            +   '<div class="grid-teacher">' + escapeHTML(block.teacher || "–") + '</div>'
+            +   '<div class="grid-teacher">' + escapeHTML(block.teacher || (block.cancelled ? "Fällt aus" : "–")) + '</div>'
             +   '<div class="grid-desc">' + escapeHTML(mod.title) + '</div>'
             + '</div>'
             + '</td>';
@@ -1192,39 +2696,181 @@
         + '<div class="week-grid-scroll"><table class="week-table">' + thead + tbody + '</table></div>';
     }
 
+    function renderNotesView() {
+      const linkDateLabel = state.selectedDate ? fmtFullDate(state.selectedDate) : "";
+      const isEditingExisting = !!state.editingNoteId;
+
+      const composerHtml = '<section class="nb-composer">'
+        + '<div class="nb-composer-head">'
+        +   '<h2 class="nb-title">' + (isEditingExisting ? 'Notiz bearbeiten' : 'Neue Sprachnotiz') + '</h2>'
+        +   '<button type="button" class="btn-voice' + (activeVoiceTarget === "notebook" ? ' recording' : '') + '" id="btn-voice-notebook">'
+        +     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="23"/><line x1="8" y1="23" x2="16" y2="23"/></svg>'
+        +     '<span id="voice-notebook-label">' + (activeVoiceTarget === "notebook" ? 'Diktat stoppen …' : 'Per Sprache diktieren') + '</span>'
+        +   '</button>'
+        + '</div>'
+        + '<textarea id="nb-textarea" class="nb-textarea" placeholder="Einfach diktieren oder eintippen (z. B. Hausaufgaben, Klausurthemen, Besorgungen)...">' + escapeHTML(state.nbDraftText) + '</textarea>'
+        + (linkDateLabel
+          ? '<label class="nb-link-row"><input type="checkbox" id="nb-link-day"' + (state.nbLinkDay ? ' checked' : '') + ' /><span>Optional mit ' + escapeHTML(linkDateLabel) + ' verknüpfen</span></label>'
+          : '')
+        + '<div class="nb-composer-actions">'
+        +   '<button type="button" class="btn-mini primary" id="btn-nb-save">' + (isEditingExisting ? 'Änderung speichern' : 'Notiz speichern') + '</button>'
+        +   '<button type="button" class="btn-mini" id="btn-nb-clear">' + (isEditingExisting ? 'Abbrechen' : 'Leeren') + '</button>'
+        + '</div>'
+        + '</section>';
+
+      const openCount = state.notes.filter(n => !n.done).length;
+      const doneCount = state.notes.filter(n => n.done).length;
+
+      const filterHtml = '<div class="nb-filter-row">'
+        + '<button type="button" class="nb-filter-pill' + (state.notesFilter === "all" ? ' active' : '') + '" data-nb-filter="all">Alle (' + state.notes.length + ')</button>'
+        + '<button type="button" class="nb-filter-pill' + (state.notesFilter === "open" ? ' active' : '') + '" data-nb-filter="open">Offen (' + openCount + ')</button>'
+        + '<button type="button" class="nb-filter-pill' + (state.notesFilter === "done" ? ' active' : '') + '" data-nb-filter="done">Erledigt (' + doneCount + ')</button>'
+        + '</div>';
+
+      const filtered = state.notes.filter(n => {
+        if (state.notesFilter === "open") return !n.done;
+        if (state.notesFilter === "done") return !!n.done;
+        return true;
+      });
+
+      let listHtml = "";
+      if (!filtered.length) {
+        listHtml = '<div class="empty-box">Noch keine Einträge vorhanden. Tippe oben auf „Per Sprache diktieren“ oder tippe direkt eine Notiz ein.</div>';
+      } else {
+        listHtml = '<div class="nb-list">' + filtered.map(n => {
+          const linkedChip = n.linkedDate
+            ? '<button type="button" class="nb-date-chip" data-jump-date="' + escapeHTML(n.linkedDate) + '">Tag: ' + fmtShortDate(n.linkedDate) + n.linkedDate.slice(0, 4) + '</button>'
+            : '';
+          return '<article class="nb-card' + (n.done ? ' is-done' : '') + '">'
+            + '<div class="nb-card-top">'
+            +   '<label class="nb-check-wrap"><input type="checkbox" data-nb-toggle="' + escapeHTML(n.id) + '"' + (n.done ? ' checked' : '') + ' /><span>' + escapeHTML(fmtTimestamp(n.createdAt)) + '</span></label>'
+            +   linkedChip
+            + '</div>'
+            + '<p class="nb-card-text">' + escapeHTML(n.text) + '</p>'
+            + '<div class="nb-card-actions">'
+            +   '<button type="button" class="btn-mini" data-nb-edit="' + escapeHTML(n.id) + '">Bearbeiten</button>'
+            +   '<button type="button" class="btn-mini" data-nb-copy="' + escapeHTML(n.id) + '">Kopieren</button>'
+            +   '<button type="button" class="btn-mini danger" data-nb-del="' + escapeHTML(n.id) + '">Löschen</button>'
+            + '</div>'
+            + '</article>';
+        }).join("") + '</div>';
+      }
+
+      return composerHtml + filterHtml + listHtml;
+    }
+
     function render() {
       updateHeader();
       renderWeekStrip();
+      renderSearchResults();
 
-      const main = document.getElementById("app-main");
+      const container = document.getElementById("view-container");
       const week = state.weeks.find(w => w.key === state.selectedWeekKey) || state.weeks[0];
-      if (!week) {
-        main.innerHTML = '<div class="empty-box">Noch kein Stundenplan geladen. Tippe oben auf „PDF laden“.</div>';
-        return;
+
+      let bodyHtml = "";
+      if (state.viewMode === "notes") {
+        bodyHtml = renderNotesView();
+      } else if (!week) {
+        bodyHtml = '<div class="empty-box">Noch kein Stundenplan geladen. Tippe oben auf „PDF laden“.</div>';
+      } else {
+        bodyHtml = state.viewMode === "day" ? renderDayView(week) : renderWeekView(week);
       }
 
-      const bodyHtml = state.viewMode === "day" ? renderDayView(week) : renderWeekView(week);
       const footerHtml = '<footer class="app-footer">'
         + '<span>Quelle: ' + escapeHTML(state.plan.sourceName || "Standardplan") + ' (' + state.plan.days.length + ' Tage)</span>'
-        + (state.isCustom ? '<button type="button" class="link-reset" id="btn-reset">Standardplan wiederherstellen</button>' : '<span>Lokal gespeichert</span>')
+        + '<div class="footer-actions">'
+        +   '<button type="button" class="link-reset" id="btn-backup-save">Backup sichern</button>'
+        +   '<button type="button" class="link-reset" id="btn-backup-load">Backup laden</button>'
+        +   (state.isCustom ? '<button type="button" class="link-reset danger" id="btn-reset">Standardplan wiederherstellen</button>' : '<span>Lokal gespeichert</span>')
+        + '</div>'
         + '</footer>';
 
-      main.innerHTML = bodyHtml + footerHtml;
+      container.innerHTML = bodyHtml + footerHtml;
 
-      main.querySelectorAll(".day-pill").forEach(btn => {
+      // Day pills
+      container.querySelectorAll(".day-pill").forEach(btn => {
         btn.addEventListener("click", () => {
           state.selectedDate = btn.getAttribute("data-date");
+          state.dayNoteEditorOpen = false;
           render();
         });
       });
 
-      main.querySelectorAll("[data-jump-date]").forEach(el => {
+      // Jump to day (from week grid or linked notebook date chip)
+      container.querySelectorAll("[data-jump-date]").forEach(el => {
         el.addEventListener("click", () => {
-          state.selectedDate = el.getAttribute("data-jump-date");
+          stopVoiceRecognition();
+          const dt = el.getAttribute("data-jump-date");
+          state.selectedDate = dt;
+          state.selectedWeekKey = getISOWeekInfo(dt).key;
           state.viewMode = "day";
+          state.dayNoteEditorOpen = false;
           render();
+          scrollActiveWeekIntoView();
         });
       });
+
+      // Edit block buttons
+      container.querySelectorAll("[data-edit-idx]").forEach(btn => {
+        btn.addEventListener("click", (ev) => {
+          ev.stopPropagation();
+          const idx = parseInt(btn.getAttribute("data-edit-idx"), 10);
+          openEditModal(state.selectedDate, idx);
+        });
+      });
+
+      const addBlockBtn = document.getElementById("btn-add-block");
+      if (addBlockBtn) {
+        addBlockBtn.addEventListener("click", () => {
+          openEditModal(state.selectedDate, -1);
+        });
+      }
+
+      const openLinkedBtn = document.getElementById("btn-open-linked-notes");
+      if (openLinkedBtn) {
+        openLinkedBtn.addEventListener("click", () => {
+          state.viewMode = "notes";
+          render();
+        });
+      }
+
+      // Day note controls
+      const editNoteBtn = document.getElementById("btn-edit-day-note") || document.getElementById("btn-toggle-day-note");
+      if (editNoteBtn) {
+        editNoteBtn.addEventListener("click", () => {
+          state.dayNoteEditorOpen = !state.dayNoteEditorOpen;
+          render();
+          if (state.dayNoteEditorOpen) {
+            const inp = document.getElementById("day-note-input");
+            if (inp) inp.focus();
+          }
+        });
+      }
+
+      const saveDayNoteAction = () => {
+        const inp = document.getElementById("day-note-input");
+        const val = inp ? inp.value.trim() : "";
+        const day = ensureDayEntry(state.selectedDate);
+        day.note = val;
+        state.dayNoteEditorOpen = false;
+        persistAndReload(state.plan, true, state.selectedDate);
+        showToast(val ? "Tagesnotiz gespeichert." : "Tagesnotiz entfernt.");
+      };
+
+      const saveNoteBtn = document.getElementById("btn-save-day-note");
+      if (saveNoteBtn) {
+        saveNoteBtn.addEventListener("click", saveDayNoteAction);
+      }
+
+      const dayNoteInput = document.getElementById("day-note-input");
+      if (dayNoteInput) {
+        dayNoteInput.addEventListener("keydown", (ev) => {
+          if (ev.key === "Enter") {
+            ev.preventDefault();
+            saveDayNoteAction();
+          }
+        });
+      }
 
       const jumpToday = document.getElementById("btn-jump-today");
       if (jumpToday) {
@@ -1237,14 +2883,222 @@
         });
       }
 
+      // Notebook event handlers
+      const voiceNbBtn = document.getElementById("btn-voice-notebook");
+      if (voiceNbBtn) {
+        voiceNbBtn.addEventListener("click", startVoiceForNotebook);
+      }
+
+      const nbTextarea = document.getElementById("nb-textarea");
+      if (nbTextarea) {
+        nbTextarea.addEventListener("input", (ev) => {
+          state.nbDraftText = ev.target.value;
+        });
+      }
+
+      const nbLinkCheck = document.getElementById("nb-link-day");
+      if (nbLinkCheck) {
+        nbLinkCheck.addEventListener("change", (ev) => {
+          state.nbLinkDay = !!ev.target.checked;
+        });
+      }
+
+      const nbSaveBtn = document.getElementById("btn-nb-save");
+      if (nbSaveBtn) {
+        nbSaveBtn.addEventListener("click", () => {
+          stopVoiceRecognition();
+          const field = document.getElementById("nb-textarea");
+          const txt = (field ? field.value : state.nbDraftText).trim();
+          if (!txt) {
+            showToast("Bitte erst etwas diktieren oder eintippen.", true);
+            return;
+          }
+          const linked = state.nbLinkDay && state.selectedDate ? state.selectedDate : null;
+          if (state.editingNoteId) {
+            const target = state.notes.find(n => n.id === state.editingNoteId);
+            if (target) {
+              target.text = txt;
+              target.linkedDate = linked;
+            }
+            state.editingNoteId = null;
+            showToast("Notiz aktualisiert.");
+          } else {
+            state.notes.unshift({
+              id: "n-" + Date.now() + "-" + Math.floor(Math.random() * 10000),
+              text: txt,
+              createdAt: Date.now(),
+              done: false,
+              linkedDate: linked
+            });
+            showToast("Sprachnotiz gespeichert.");
+          }
+          state.nbDraftText = "";
+          state.nbLinkDay = false;
+          writeNotesStorage(state.notes);
+          render();
+        });
+      }
+
+      const nbClearBtn = document.getElementById("btn-nb-clear");
+      if (nbClearBtn) {
+        nbClearBtn.addEventListener("click", () => {
+          stopVoiceRecognition();
+          state.nbDraftText = "";
+          state.nbLinkDay = false;
+          state.editingNoteId = null;
+          render();
+        });
+      }
+
+      container.querySelectorAll("[data-nb-filter]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.notesFilter = btn.getAttribute("data-nb-filter");
+          render();
+        });
+      });
+
+      container.querySelectorAll("[data-nb-toggle]").forEach(cb => {
+        cb.addEventListener("change", () => {
+          const id = cb.getAttribute("data-nb-toggle");
+          const item = state.notes.find(n => n.id === id);
+          if (item) {
+            item.done = !!cb.checked;
+            writeNotesStorage(state.notes);
+            render();
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-nb-edit]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          stopVoiceRecognition();
+          const id = btn.getAttribute("data-nb-edit");
+          const item = state.notes.find(n => n.id === id);
+          if (item) {
+            state.editingNoteId = item.id;
+            state.nbDraftText = item.text;
+            state.nbLinkDay = !!item.linkedDate;
+            if (item.linkedDate) state.selectedDate = item.linkedDate;
+            render();
+            const field = document.getElementById("nb-textarea");
+            if (field) field.focus();
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-nb-copy]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-nb-copy");
+          const item = state.notes.find(n => n.id === id);
+          if (item) {
+            copyTextToClipboard(item.text, "Notiz kopiert.");
+          }
+        });
+      });
+
+      container.querySelectorAll("[data-nb-del]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.getAttribute("data-nb-del");
+          state.notes = state.notes.filter(n => n.id !== id);
+          if (state.editingNoteId === id) {
+            state.editingNoteId = null;
+            state.nbDraftText = "";
+          }
+          writeNotesStorage(state.notes);
+          render();
+          showToast("Notiz gelöscht.");
+        });
+      });
+
+      // Footer controls
+      const backupSaveBtn = document.getElementById("btn-backup-save");
+      if (backupSaveBtn) {
+        backupSaveBtn.addEventListener("click", exportBackupJSON);
+      }
+
+      const backupLoadBtn = document.getElementById("btn-backup-load");
+      if (backupLoadBtn) {
+        backupLoadBtn.addEventListener("click", () => {
+          const bInp = document.getElementById("backup-input");
+          bInp.value = "";
+          bInp.click();
+        });
+      }
+
       const resetBtn = document.getElementById("btn-reset");
       if (resetBtn) {
         resetBtn.addEventListener("click", () => {
+          if (!window.confirm("Stundenplan-Änderungen verwerfen und den Standardplan wiederherstellen? (Dein Sprachnotizbuch bleibt erhalten.)")) return;
           clearStorage();
-          loadPlan(DEFAULT_PLAN, false);
+          loadPlan(cloneObj(DEFAULT_PLAN), false);
           showToast("Standardplan wiederhergestellt.");
         });
       }
+    }
+
+    function initDaySwipeOnce() {
+      const target = document.getElementById("view-container");
+      if (!target) return;
+      let startX = 0;
+      let startY = 0;
+      let validStart = false;
+
+      target.addEventListener("touchstart", (e) => {
+        validStart = false;
+        if (state.viewMode !== "day" || state.editing.isOpen || state.dayNoteEditorOpen) return;
+        if (!e.touches || e.touches.length !== 1) return;
+        const tag = (e.target && e.target.tagName) ? e.target.tagName.toLowerCase() : "";
+        if (tag === "input" || tag === "textarea" || tag === "select") return;
+        startX = e.touches[0].clientX;
+        startY = e.touches[0].clientY;
+        validStart = true;
+      }, { passive: true });
+
+      target.addEventListener("touchend", (e) => {
+        if (!validStart || state.viewMode !== "day") return;
+        validStart = false;
+        if (!e.changedTouches || e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - startX;
+        const dy = e.changedTouches[0].clientY - startY;
+        if (Math.abs(dx) < 68 || Math.abs(dx) < Math.abs(dy) * 1.45) return;
+
+        const sortedDates = [...state.plan.days].map(d => d.date).sort();
+        const curIdx = sortedDates.indexOf(state.selectedDate);
+        if (curIdx === -1) return;
+
+        if (dx < 0 && curIdx < sortedDates.length - 1) {
+          const nextDate = sortedDates[curIdx + 1];
+          state.selectedDate = nextDate;
+          state.selectedWeekKey = getISOWeekInfo(nextDate).key;
+          state.dayNoteEditorOpen = false;
+          render();
+          scrollActiveWeekIntoView();
+        } else if (dx > 0 && curIdx > 0) {
+          const prevDate = sortedDates[curIdx - 1];
+          state.selectedDate = prevDate;
+          state.selectedWeekKey = getISOWeekInfo(prevDate).key;
+          state.dayNoteEditorOpen = false;
+          render();
+          scrollActiveWeekIntoView();
+        }
+      }, { passive: true });
+    }
+
+    function persistAndReload(planObj, isCustom, keepDate) {
+      writeStorage(planObj);
+      state.plan = planObj;
+      state.isCustom = !!isCustom;
+      state.weeks = buildWeeks(planObj);
+      if (keepDate && planObj.days.some(d => d.date === keepDate)) {
+        state.selectedDate = keepDate;
+        state.selectedWeekKey = getISOWeekInfo(keepDate).key;
+      } else {
+        const init = pickInitialSelection(state.weeks, planObj);
+        state.selectedWeekKey = init.weekKey;
+        state.selectedDate = init.date;
+      }
+      populateSuggestions();
+      render();
     }
 
     function loadPlan(planObj, isCustom) {
@@ -1254,8 +3108,129 @@
       const init = pickInitialSelection(state.weeks, planObj);
       state.selectedWeekKey = init.weekKey;
       state.selectedDate = init.date;
+      populateSuggestions();
       render();
       setTimeout(scrollActiveWeekIntoView, 60);
+    }
+
+    function updateFlagButtons() {
+      const cBtn = document.getElementById("btn-flag-cancelled");
+      const iBtn = document.getElementById("btn-flag-important");
+      cBtn.className = "flag-btn" + (state.editing.cancelled ? " on-cancel" : "");
+      cBtn.textContent = state.editing.cancelled ? "Fällt aus (aktiv)" : "Fällt aus";
+      iBtn.className = "flag-btn" + (state.editing.important ? " on-important" : "");
+      iBtn.textContent = state.editing.important ? "Klausur / Wichtig (aktiv)" : "Klausur / Wichtig";
+    }
+
+    function openEditModal(isoDate, blockIndex) {
+      stopVoiceRecognition();
+      populateSuggestions();
+      const day = state.plan.days.find(d => d.date === isoDate);
+      const existing = (day && blockIndex >= 0 && day.blocks[blockIndex]) ? day.blocks[blockIndex] : null;
+
+      state.editing.isOpen = true;
+      state.editing.date = isoDate;
+      state.editing.blockIndex = existing ? blockIndex : -1;
+      state.editing.cancelled = !!(existing && existing.cancelled);
+      state.editing.important = !!(existing && existing.important);
+
+      document.getElementById("edit-modal-title").textContent =
+        (existing ? "Stunde bearbeiten" : "Neue Stunde anlegen") + " · " + fmtShortDate(isoDate);
+
+      const vtBox = document.getElementById("voice-block-transcript");
+      if (vtBox) vtBox.classList.remove("visible");
+
+      if (existing) {
+        const mod = getModuleMeta(existing);
+        document.getElementById("f-start").value = existing.start || "08:30";
+        document.getElementById("f-end").value = existing.end || "10:00";
+        document.getElementById("f-ce-code").value = mod.code === "INFO" ? "" : (mod.code || "");
+        document.getElementById("f-room").value = existing.room || "";
+        document.getElementById("f-teacher").value = existing.teacher || "";
+        document.getElementById("f-title").value = mod.title === mod.code ? "" : (mod.title || "");
+        document.getElementById("f-note").value = existing.note || "";
+        document.getElementById("btn-delete-block").style.display = "inline-block";
+      } else {
+        document.getElementById("f-start").value = "08:30";
+        document.getElementById("f-end").value = "10:00";
+        document.getElementById("f-ce-code").value = "";
+        document.getElementById("f-room").value = "12";
+        document.getElementById("f-teacher").value = "";
+        document.getElementById("f-title").value = "";
+        document.getElementById("f-note").value = "";
+        document.getElementById("btn-delete-block").style.display = "none";
+      }
+
+      updateFlagButtons();
+      updateVoiceButtonsUI();
+      document.getElementById("edit-modal").classList.add("open");
+    }
+
+    function closeEditModal() {
+      stopVoiceRecognition();
+      state.editing.isOpen = false;
+      document.getElementById("edit-modal").classList.remove("open");
+    }
+
+    function composeCeField(codeRaw, titleRaw) {
+      const code = (codeRaw || "").trim().toUpperCase().replace(/\s+/, " ");
+      const title = (titleRaw || "").trim();
+      if (!code && !title) return "";
+      if (/^CE\s*\d{1,2}$/i.test(code)) {
+        const normCode = "CE " + String(parseInt(code.replace(/\D/g, ""), 10)).padStart(2, "0");
+        return title ? (normCode + ": " + title) : normCode;
+      }
+      if (code && title) {
+        return title.toUpperCase().startsWith(code) ? title : (code + " – " + title);
+      }
+      return code || title;
+    }
+
+    function shareDaySummary() {
+      const day = state.plan.days.find(d => d.date === state.selectedDate);
+      const header = "Stundenplan " + (state.plan.className || "PFK 26-2a") + " – " + fmtFullDate(state.selectedDate);
+      const lines = [header];
+      if (day && day.note && day.note.trim()) {
+        lines.push("Hinweis: " + day.note.trim());
+      }
+      const blocks = day && Array.isArray(day.blocks) ? day.blocks : [];
+      if (!blocks.length) {
+        lines.push("Keine Stunden eingetragen.");
+      } else {
+        blocks.forEach(b => {
+          const mod = getModuleMeta(b);
+          const parts = [b.start + "–" + b.end, mod.code];
+          if (mod.title && mod.title !== mod.code) parts.push(mod.title);
+          if (b.teacher) parts.push("(" + b.teacher + ")");
+          if (b.room) parts.push("[Raum " + b.room + "]");
+          if (b.important) parts.push("[WICHTIG]");
+          if (b.cancelled) parts.push("[FÄLLT AUS]");
+          if (b.note && b.note.trim()) parts.push("– " + b.note.trim());
+          lines.push("• " + parts.join(" "));
+        });
+      }
+      copyTextToClipboard(lines.join("\n"), "Tagesplan für WhatsApp kopiert.");
+    }
+
+    function exportBackupJSON() {
+      if (!state.plan) return;
+      const payload = {
+        version: 3,
+        exportedAt: new Date().toISOString(),
+        plan: state.plan,
+        voiceNotes: state.notes
+      };
+      const jsonStr = JSON.stringify(payload, null, 2);
+      const blob = new Blob([jsonStr], { type: "application/json;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "schulblock-backup-" + getTodayISO() + ".json";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Backup inkl. Sprachnotizen (.json) heruntergeladen.");
     }
 
     function escapeICS(str) {
@@ -1279,12 +3254,17 @@
 
       state.plan.days.forEach(day => {
         const ymd = day.date.replace(/-/g, "");
-        day.blocks.forEach((b, idx) => {
+        (day.blocks || []).forEach((b, idx) => {
+          if (b.cancelled) return;
           const mod = getModuleMeta(b);
           const sTime = b.start.replace(":", "") + "00";
           const eTime = b.end.replace(":", "") + "00";
-          const summary = mod.code + (b.teacher ? " – " + b.teacher : "");
-          const desc = (b.ce || mod.title) + (b.teacher ? "\nDozent: " + b.teacher : "") + (b.room ? "\nRaum: " + b.room : "");
+          const prefix = b.important ? "[WICHTIG] " : "";
+          const summary = prefix + mod.code + (b.teacher ? " – " + b.teacher : "");
+          const desc = (b.ce || mod.title)
+            + (b.teacher ? "\nDozent: " + b.teacher : "")
+            + (b.room ? "\nRaum: " + b.room : "")
+            + (b.note ? "\nNotiz: " + b.note : "");
           lines.push("BEGIN:VEVENT");
           lines.push("UID:schulblock-" + ymd + "-" + idx + "@pfk");
           lines.push("DTSTAMP:" + stamp);
@@ -1631,17 +3611,127 @@
       } catch (e) {}
     }
 
+    // Static listeners (registered once)
     document.getElementById("tab-day").addEventListener("click", () => {
+      stopVoiceRecognition();
       state.viewMode = "day";
       render();
     });
 
     document.getElementById("tab-week").addEventListener("click", () => {
+      stopVoiceRecognition();
       state.viewMode = "week";
       render();
     });
 
+    document.getElementById("tab-notes").addEventListener("click", () => {
+      stopVoiceRecognition();
+      state.viewMode = "notes";
+      render();
+    });
+
+    document.getElementById("btn-search").addEventListener("click", () => {
+      state.searchOpen = !state.searchOpen;
+      renderSearchResults();
+      updateHeader();
+      if (state.searchOpen) {
+        const inp = document.getElementById("search-input");
+        if (inp) inp.focus();
+      }
+    });
+
+    document.getElementById("btn-search-close").addEventListener("click", () => {
+      state.searchOpen = false;
+      renderSearchResults();
+      updateHeader();
+    });
+
+    document.getElementById("search-input").addEventListener("input", (ev) => {
+      state.searchQuery = ev.target.value || "";
+      renderSearchResults();
+    });
+
+    document.getElementById("btn-share-day").addEventListener("click", shareDaySummary);
     document.getElementById("btn-ics").addEventListener("click", exportICS);
+    document.getElementById("btn-voice-block").addEventListener("click", startVoiceForBlock);
+
+    document.querySelectorAll(".preset-chip").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const parts = (chip.getAttribute("data-slot") || "").split("|");
+        if (parts.length === 2) {
+          document.getElementById("f-start").value = parts[0];
+          document.getElementById("f-end").value = parts[1];
+        }
+      });
+    });
+
+    document.getElementById("btn-flag-cancelled").addEventListener("click", () => {
+      state.editing.cancelled = !state.editing.cancelled;
+      updateFlagButtons();
+    });
+
+    document.getElementById("btn-flag-important").addEventListener("click", () => {
+      state.editing.important = !state.editing.important;
+      updateFlagButtons();
+    });
+
+    document.getElementById("btn-close-modal").addEventListener("click", closeEditModal);
+    document.getElementById("edit-modal").addEventListener("click", (ev) => {
+      if (ev.target.id === "edit-modal") closeEditModal();
+    });
+
+    document.getElementById("btn-delete-block").addEventListener("click", () => {
+      const dt = state.editing.date;
+      const idx = state.editing.blockIndex;
+      const day = state.plan.days.find(d => d.date === dt);
+      if (day && idx >= 0 && day.blocks[idx]) {
+        day.blocks.splice(idx, 1);
+        closeEditModal();
+        persistAndReload(state.plan, true, dt);
+        showToast("Stunde gelöscht.");
+      }
+    });
+
+    document.getElementById("edit-form").addEventListener("submit", (ev) => {
+      ev.preventDefault();
+      stopVoiceRecognition();
+      const dt = state.editing.date;
+      const idx = state.editing.blockIndex;
+      const startVal = document.getElementById("f-start").value;
+      const endVal = document.getElementById("f-end").value;
+      if (toMinutes(endVal) <= toMinutes(startVal)) {
+        showToast("Die Endzeit muss nach dem Beginn liegen.", true);
+        return;
+      }
+      const ceCodeVal = document.getElementById("f-ce-code").value;
+      const roomVal = document.getElementById("f-room").value.trim();
+      const teacherVal = document.getElementById("f-teacher").value.trim();
+      const titleVal = document.getElementById("f-title").value;
+      const noteVal = document.getElementById("f-note").value.trim();
+
+      const day = ensureDayEntry(dt);
+      const newBlock = {
+        start: startVal,
+        end: endVal,
+        teacher: teacherVal,
+        ce: composeCeField(ceCodeVal, titleVal),
+        room: roomVal,
+        note: noteVal,
+        cancelled: !!state.editing.cancelled,
+        important: !!state.editing.important,
+        edited: true
+      };
+
+      if (idx >= 0 && day.blocks[idx]) {
+        day.blocks[idx] = newBlock;
+      } else {
+        day.blocks.push(newBlock);
+      }
+      sortDayBlocks(day);
+      closeEditModal();
+      persistAndReload(state.plan, true, dt);
+      showToast("Stunde gespeichert.");
+    });
 
     const pdfInput = document.getElementById("pdf-input");
     document.getElementById("btn-pdf").addEventListener("click", () => {
@@ -1664,11 +3754,47 @@
       }
     });
 
+    const backupInput = document.getElementById("backup-input");
+    backupInput.addEventListener("change", async (ev) => {
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      try {
+        const txt = await file.text();
+        const parsed = JSON.parse(txt);
+        let planToLoad = null;
+        let notesToLoad = null;
+
+        if (parsed && parsed.plan && Array.isArray(parsed.plan.days) && parsed.plan.days.length > 0) {
+          planToLoad = parsed.plan;
+          if (Array.isArray(parsed.voiceNotes)) notesToLoad = parsed.voiceNotes;
+        } else if (parsed && Array.isArray(parsed.days) && parsed.days.length > 0) {
+          planToLoad = parsed;
+        } else {
+          throw new Error("Ungültige Backup-Datei.");
+        }
+
+        writeStorage(planToLoad);
+        if (notesToLoad !== null) {
+          state.notes = notesToLoad;
+          writeNotesStorage(state.notes);
+        }
+        loadPlan(planToLoad, true);
+        showToast(notesToLoad !== null ? "Backup inkl. Sprachnotizen geladen." : "Plan-Backup geladen.");
+      } catch (err) {
+        showToast(err && err.message ? err.message : "Backup konnte nicht gelesen werden.", true);
+      }
+    });
+
+    // Boot
+    state.notes = readNotesStorage();
+    initDaySwipeOnce();
     const saved = readStorage();
-    loadPlan(saved || DEFAULT_PLAN, !!saved);
+    loadPlan(saved || cloneObj(DEFAULT_PLAN), !!saved);
 
     setInterval(() => {
-      if (state.plan) render();
+      if (state.plan && state.viewMode !== "notes" && !state.editing.isOpen && !state.dayNoteEditorOpen && !activeVoiceTarget) {
+        render();
+      }
     }, 60000);
 
     setTimeout(initAppIcons, 120);
